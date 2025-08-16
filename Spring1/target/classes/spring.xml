@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           ">
+
+<!--    <bean id="alien" class="com.siddhant.Alien"></bean>   Jitne beans bnaoge utne object bnenge-->
+
+<!--   <bean id="alien" class="com.siddhant.Alien" scope="prototype"></bean>   Scope 2 type ke hote hai:- Singleton, prototype . Singleton by default hota hai jo constructor ko -->
+<!--    online one time call karta hai cgahe hum kitne bhi object create kre but prototype mein esa nhi hota hai.-->
+
+    <bean id="alien" class="com.siddhant.Alien" autowire="byName">
+        <property name="age" value="24"></property>
+        <property name="com" ref="com"></property>
+<!--        <constructor-arg index="0" value="24"></constructor-arg>-->
+<!--        <constructor-arg index="1"  ref="lap1"></constructor-arg>-->
+<!--        <constructor-arg index="2" value="20000"></constructor-arg>-->
+    </bean>
+
+    <bean id="com" class="com.siddhant.Laptop" primary="true"></bean>
+
+    <bean id="com1" class="com.siddhant.Desktop" lazy-init="true"></bean>
+
+
+
+
+</beans>
